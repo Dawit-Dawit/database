@@ -1,0 +1,10 @@
+{
+  "name": "marketplace-backend",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "drogon",
+    "libsodium",
+    "curl",
+    "openssl"
+  ]
+}

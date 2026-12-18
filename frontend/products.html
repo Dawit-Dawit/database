@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Market Lane</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script><script src="js/site.js" defer></script><script src="js/app.js" defer></script>
+</head>
+<body data-page="products">
+  <header class="site-header" id="site-header"></header>
+  <main class="page-shell">
+    <div class="notice" id="notice" aria-live="polite" tabindex="-1"></div>
+    <div class="page-heading"><div><p class="eyebrow">The marketplace</p><h1>Products</h1></div><p class="muted">Showing available listings</p></div>
+    <form class="search-row" id="product-search-form">
+      <label class="sr-only" for="product-search">Search by product name</label>
+      <input id="product-search" type="search" name="search" placeholder="Search by name">
+      <button type="submit">Search</button>
+      <a class="button ghost" href="products.html">Clear</a>
+    </form>
+    <p class="muted small" id="result-count"></p>
+    <div class="product-grid" id="product-grid"><p class="loading">Loading listings…</p></div>
+    <div class="form-actions"><button class="secondary" id="load-more" type="button" hidden>Load more</button></div>
+  </main>
+  <footer class="site-footer">Market Lane</footer>
+</body>
+</html>

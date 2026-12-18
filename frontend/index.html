@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Lane | Buy and sell locally</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="site-header" id="site-header"></header>
+  <main class="page-shell">
+    <div class="notice" id="notice" aria-live="polite" tabindex="-1"></div>
+    <section class="market-hero">
+      <div>
+        <p class="eyebrow">A marketplace made for real people</p>
+        <h1>Find something good. Pass something on.</h1>
+        <p>Browse useful finds from local sellers, or list something you no longer need. One account lets you do both.</p>
+        <form class="search-row" id="home-search">
+          <label class="sr-only" for="home-search-input">Search products</label>
+          <input id="home-search-input" name="search" type="search" placeholder="What are you looking for?">
+          <button type="submit">Search products</button>
+        </form>
+      </div>
+      <aside class="hero-aside">
+        <strong>Have something to sell?</strong>
+        <p class="small">Create a listing and manage it from your account.</p>
+        <a class="button secondary" href="add-product.html">List a product</a>
+      </aside>
+    </section>
+    <section class="home-section">
+      <div class="section-title">
+        <div><p class="eyebrow">Fresh listings</p><h2>Available now</h2></div>
+        <a href="products.html">Browse all products</a>
+      </div>
+      <div class="product-grid" id="featured-products"><p class="loading">Loading listings…</p></div>
+    </section>
+  </main>
+  <footer class="site-footer">Market Lane · One account to buy and sell</footer>
+</body>
+</html>

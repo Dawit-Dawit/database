@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Market Lane</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script><script src="js/site.js" defer></script><script src="js/app.js" defer></script>
+</head>
+<body data-page="profile">
+  <header class="site-header" id="site-header"></header>
+  <main class="page-shell">
+    <div class="notice" id="notice" aria-live="polite" tabindex="-1"></div>
+    <div class="page-heading"><div><p class="eyebrow">Your account</p><h1>Profile</h1></div></div>
+    <div class="profile-layout">
+      <div class="profile-avatar" id="profile-avatar" aria-label="Profile picture">M</div>
+      <div>
+        <p class="profile-email" id="profile-email"></p>
+        <form id="profile-form">
+          <div class="field"><label for="profile-name">Full name</label><input id="profile-name" name="full_name" maxlength="150" required></div>
+          <div class="field"><label for="profile-photo">Profile picture</label><input id="profile-photo" name="profile_image" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></div>
+          <p class="form-hint">Maximum image size: 5 MiB.</p>
+          <div class="form-actions"><button type="submit">Save profile</button></div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">Market Lane</footer>
+</body>
+</html>

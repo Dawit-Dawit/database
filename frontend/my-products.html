@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My products | Market Lane</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script><script src="js/site.js" defer></script><script src="js/app.js" defer></script>
+</head>
+<body data-page="my-products">
+  <header class="site-header" id="site-header"></header>
+  <main class="page-shell">
+    <div class="notice" id="notice" aria-live="polite" tabindex="-1"></div>
+    <div class="page-heading"><div><p class="eyebrow">Seller dashboard</p><h1>My products</h1></div><a class="button" href="add-product.html">Add a product</a></div>
+    <p class="muted" id="seller-count"></p>
+    <div id="my-products-list"><p class="loading">Loading your listings…</p></div>
+    <dialog id="edit-product-dialog">
+      <div class="dialog-heading"><h2>Edit product</h2><button class="ghost dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+      <form id="edit-product-form">
+        <input type="hidden" name="product_id">
+        <input type="hidden" name="image_url">
+        <input type="hidden" name="image_public_id">
+        <div class="field"><label for="edit-name">Product name</label><input id="edit-name" name="name" required maxlength="200"></div>
+        <div class="field"><label for="edit-description">Description</label><textarea id="edit-description" name="description" required maxlength="5000"></textarea></div>
+        <div class="field"><label for="edit-price">Price (USD)</label><input id="edit-price" name="price" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label for="edit-quantity">Available quantity</label><input id="edit-quantity" name="quantity" type="number" min="0" step="1" required></div>
+        <div class="field"><label for="edit-image">Replace image <span class="muted">(optional)</span></label><input id="edit-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></div>
+        <label class="check-row"><input id="remove-image" type="checkbox"> Remove current image</label>
+        <div class="form-actions"><button type="submit">Save changes</button><button class="secondary" type="button" data-close-dialog>Cancel</button></div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="site-footer">Market Lane</footer>
+</body>
+</html>
