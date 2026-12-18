@@ -1,6 +1,12 @@
 const jwt = require("jsonwebtoken");
 
 function authenticate(req, res, next) {
+  if (!process.env.JWT_SECRET) {
+    return res.status(503).json({
+      error: "Server authentication is not configured. Set JWT_SECRET in the deployment environment."
+    });
+  }
+
   const token = req.cookies?.auth_token;
   if (!token) {
     return res.status(401).json({ error: "Please log in first." });

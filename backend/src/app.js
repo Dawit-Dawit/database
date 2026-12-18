@@ -9,8 +9,11 @@ const productsRouter = require("./routes/products");
 const cartRouter = require("./routes/cart");
 const ordersRouter = require("./routes/orders");
 
-if (!process.env.JWT_SECRET) {
-  throw new Error("JWT_SECRET is missing. Add it to .env or Vercel environment variables.");
+const missingEnvironment = [];
+if (!process.env.DATABASE_URL) missingEnvironment.push("DATABASE_URL");
+if (!process.env.JWT_SECRET) missingEnvironment.push("JWT_SECRET");
+if (missingEnvironment.length > 0) {
+  console.error("[Startup] Missing server configuration:", missingEnvironment);
 }
 
 const app = express();
@@ -27,10 +30,20 @@ app.use("/api/cart", cartRouter);
 app.use("/api/orders", ordersRouter);
 
 app.get("/api/health", async (req, res) => {
+  if (!process.env.DATABASE_URL) {
+    return res.status(503).json({
+      api: "ok",
+      database: "unavailable",
+      diagnostics: ["DATABASE_URL"]
+    });
+  }
   try {
     await pool.query("SELECT 1");
     return res.json({ api: "ok", database: "connected" });
   } catch (error) {
+    console.error("[Health] Database check failed", {
+      code: String(error?.code || "unknown")
+    });
     return res.status(503).json({ api: "ok", database: "unavailable" });
   }
 });
@@ -47,7 +60,12 @@ app.use((req, res, next) => {
 
 app.use((error, req, res, next) => {
   if (process.env.NODE_ENV !== "production") {
-    console.error(error);
+    console.error("[Express] Request failed", {
+      method: req.method,
+      path: req.path,
+      code: String(error?.code || "unknown"),
+      message: String(error?.message || "Unknown error").slice(0, 300)
+    });
   }
   if (res.headersSent) {
     return next(error);

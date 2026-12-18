@@ -8,6 +8,7 @@ const environmentKeys = [
   "CLOUDINARY_API_KEY",
   "CLOUDINARY_API_SECRET",
   "JWT_SECRET",
+  "SESSION_SECRET",
   "NODE_ENV",
   "FRONTEND_URL"
 ];
@@ -24,4 +25,8 @@ for (const file of environmentFiles) {
       process.env[key] = values[key];
     }
   }
+}
+
+if (!process.env.JWT_SECRET && process.env.SESSION_SECRET) {
+  process.env.JWT_SECRET = process.env.SESSION_SECRET;
 }

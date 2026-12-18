@@ -241,20 +241,7 @@
       const submit = event.currentTarget.querySelector("button[type=submit]");
       submit.disabled = true;
       try {
-        let image = { image_url: "", image_public_id: "" };
-        const file = form.get("image");
-        if (file && file.size) image = await uploadImage(file, "product");
-        await api("/products", {
-          method: "POST",
-          body: {
-            name: form.get("name"),
-            description: form.get("description"),
-            price: Number(form.get("price")),
-            quantity: Number(form.get("quantity")),
-            image_url: image.image_url,
-            image_public_id: image.image_public_id
-          }
-        });
+        await api("/products", { method: "POST", body: form });
         sessionStorage.setItem("marketplace-success", "Product published successfully.");
         location.href = "my-products.html";
       } catch (error) {
