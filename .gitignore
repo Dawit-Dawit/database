@@ -5,11 +5,12 @@
 **/.env.*
 !**/.env.example
 
-/backend/build/
-/backend/out/
-/backend/CMakeFiles/
-/backend/CMakeCache.txt
-/backend/cmake_install.cmake
-/backend/Makefile
+/node_modules/
+**/node_modules/
+/build/
+**/build/
+/.vercel/
+*.pem
+*.key
 
 /.vs/

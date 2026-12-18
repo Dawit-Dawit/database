@@ -7,6 +7,11 @@
     sessionStorage.removeItem("marketplace-notice");
     showNotice(pendingNotice, "error");
   }
+  const pendingSuccess = sessionStorage.getItem("marketplace-success");
+  if (pendingSuccess) {
+    sessionStorage.removeItem("marketplace-success");
+    showNotice(pendingSuccess, "success");
+  }
 
   function imageMarkup(url, alt, className = "product-image") {
     if (!url) {
@@ -250,6 +255,7 @@
             image_public_id: image.image_public_id
           }
         });
+        sessionStorage.setItem("marketplace-success", "Product published successfully.");
         location.href = "my-products.html";
       } catch (error) {
         showNotice(error.message, "error");
